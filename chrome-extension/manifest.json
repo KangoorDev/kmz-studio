@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "KMZ Studio – Street View",
+  "version": "1.46",
+  "permissions": [
+    "storage",
+    "system.display"
+  ],
+  "background": {
+    "service_worker": "okno.js"
+  },
+  "description": "Adjust the window and split view for Street View panoramas opened from KMZ Studio.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/maps/@*"
+      ],
+      "include_globs": [
+        "*kmz_split=1*"
+      ],
+      "js": [
+        "mapa.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

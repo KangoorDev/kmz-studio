@@ -1,0 +1,6 @@
+* text=auto
+*.py text eol=lf
+*.nsi text eol=crlf
+*.kmz binary
+*.png binary
+*.ico binary
