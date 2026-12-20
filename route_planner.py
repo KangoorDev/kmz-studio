@@ -296,20 +296,20 @@ class RoutePlanner(ttk.Frame):
         self.edit_button.pack(side='left',fill='x',expand=True,padx=(0,4))
         self.group_parts_button=ttk.Button(editing,text=tr('Części grupy…'),style='Compact.TButton',command=host.begin_group_parts,state='disabled')
         self.group_parts_button.pack(side='left',fill='x',expand=True)
-        self.actions=ttk.Frame(self)
-        row=ttk.Frame(self.actions)
+        self.edit_controls=ttk.Frame(self)
+        row=ttk.Frame(self.edit_controls)
         row.pack(fill='x')
         self.undo_button=ttk.Button(row,text=tr('Cofnij punkt'),command=lambda:self.history(False))
         self.undo_button.pack(side='left',fill='x',expand=True)
         self.redo_button=ttk.Button(row,text=tr('Ponów'),command=lambda:self.history(True))
         self.redo_button.pack(side='left',fill='x',expand=True,padx=(4,0))
-        points_actions=ttk.Frame(self.actions)
+        points_actions=ttk.Frame(self.edit_controls)
         points_actions.pack(fill='x',pady=(4,0))
         self.delete_button=ttk.Button(points_actions,text=tr('Usuń punkt'),command=self.delete_point)
         self.delete_button.pack(side='left',fill='x',expand=True,padx=(0,4))
         self.recalculate_button=ttk.Button(points_actions,text=tr('Przelicz'),command=self.recalculate)
         self.recalculate_button.pack(side='left',fill='x',expand=True)
-        finish=ttk.Frame(self.actions)
+        finish=ttk.Frame(self.edit_controls)
         finish.pack(fill='x',pady=(4,0))
         self.commit_button=ttk.Button(finish,text=tr('Zatwierdź trasę'),style='Accent.TButton',command=host.finish_route_plan,state='disabled')
         self.commit_button.pack(side='left',fill='x',expand=True,padx=(0,4))
@@ -355,7 +355,7 @@ class RoutePlanner(ttk.Frame):
         if name==ADD_ROUTE_NAME:
             self.add_route_name()
             return
-        self.selected_name_preset=name if name in self.actions else None
+        self.selected_name_preset=name if name in self.name_actions else None
 
     def add_route_name(self):
         previous,preset=self.name_before_list
@@ -372,7 +372,7 @@ class RoutePlanner(ttk.Frame):
         model=self.host.map
         layer=self._name_context[2]
         if not model or not layer:return
-        group=model.profile['layers'].setdefault(layer,dict(names=dict(self.actions)))
+        group=model.profile['layers'].setdefault(layer,dict(names=dict(self.name_actions)))
         group.setdefault('names',{})[name]={}
         try:profiles.save(self.host.preferences)
         except OSError:self.host.status.configure(text=tr('Zapis ustawień jest niedostępny.'))
@@ -404,8 +404,8 @@ class RoutePlanner(ttk.Frame):
         if not force and context==self._name_context:return
         self._name_context=context
         from studio_profiles import choices
-        category,self.actions=choices(model,layer,color) if model and layer else ('',{})
-        presets=tuple(self.actions)
+        category,self.name_actions=choices(model,layer,color) if model and layer else ('',{})
+        presets=tuple(self.name_actions)
         values=(*presets,ADD_ROUTE_NAME)
         old_values=tuple(self.name['values'])
         if not self.active and self.name.get() in old_values and self.name.get() not in values:
@@ -474,7 +474,7 @@ class RoutePlanner(ttk.Frame):
         self.new_button.configure(state='disabled')
         self.edit_button.configure(state='disabled')
         self.launch_actions.pack_forget()
-        self.actions.pack(fill='x',pady=(6,0))
+        self.edit_controls.pack(fill='x',pady=(6,0))
         self.info.pack(fill='x',pady=(6,0))
         self.help.pack(fill='x',pady=(4,0))
         self.engine_changed()
@@ -1188,7 +1188,7 @@ class RoutePlanner(ttk.Frame):
         self.view.last_hover=None
         self.view.hint.configure(text=tr('Klik: wybór • puste miejsce: odznacz • przeciągnij: przesuwanie • kółko: zoom'))
         self.host.busy=False
-        self.actions.pack_forget()
+        self.edit_controls.pack_forget()
         self.launch_actions.pack(fill='x')
         self.info.pack_forget()
         self.help.pack_forget()

@@ -41,11 +41,11 @@ SetCompressorDictSize 16
 SetDatablockOptimize on
 ShowInstDetails nevershow
 ShowUninstDetails nevershow
-VIProductVersion "146.0.0.0"
+VIProductVersion "146.0.0.1"
 VIAddVersionKey "ProductName" "KMZ Studio"
-VIAddVersionKey "ProductVersion" "146.0.0.0"
+VIAddVersionKey "ProductVersion" "146.0.0.1"
 VIAddVersionKey "FileDescription" "KMZ Studio v146 Setup"
-VIAddVersionKey "FileVersion" "146.0.0.0"
+VIAddVersionKey "FileVersion" "146.0.0.1"
 VIAddVersionKey "LegalCopyright" "KMZ Studio"
 !define MUI_ICON "..\launcher\Studio.ico"
 !define MUI_UNICON "..\launcher\Studio.ico"

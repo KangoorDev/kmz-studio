@@ -2411,7 +2411,7 @@ class App(DocumentTabsMixin,tk.Tk):
                     working.replace_route_part(index,planner.part_index,sections[0],name,planner.connections(),
                                                additional_sections=sections[1:])
             if sections and planner.applies_name_preset:
-                profiles.preset(working,index,name,planner.actions.get(name))
+                profiles.preset(working,index,name,planner.name_actions.get(name))
                 index=working.last_renamed_index
             if gaps:
                 review_ids,gap_count=working.add_route_review_gaps(name,gaps)
@@ -2455,7 +2455,7 @@ class App(DocumentTabsMixin,tk.Tk):
             record=route_record(name,'',manual,(True,)*len(manual))
             imported,_=result.import_records([record],target,layer,line_color=color)
             if planner.applies_name_preset:
-                profiles.preset(result,min(imported),name,planner.actions.get(name))
+                profiles.preset(result,min(imported),name,planner.name_actions.get(name))
         for (layer,color),lines in by_appearance.items():
             target=result.layer_names.index(layer) if layer in result.layer_names else None
             record=route_record(name,'',lines,(True,)*len(lines))

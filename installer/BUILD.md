@@ -5,7 +5,7 @@ Use 64-bit Windows with Python 3.11 including Tk. The release was built with Pyt
 ## Run and test
 
 ```powershell
-python -m unittest -q test_studio
+python -m unittest -q test_studio test_drawing
 python edytor_kmz.py
 ```
 
