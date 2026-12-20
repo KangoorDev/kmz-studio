@@ -1,5 +1,7 @@
 # KMZ Studio
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-087965.svg)](LICENSE)
+
 A Windows desktop editor for **KMZ, KML and GPX**. Draw routes, organize map layers, and turn separate lines into a continuous ride you can preview before exporting.
 
 **[Download Setup](https://github.com/KangoorDev/kmz-studio/releases/download/v146/KMZ-Studio-v146-Setup.exe)** · **[Download Portable](https://github.com/KangoorDev/kmz-studio/releases/download/v146/KMZ-Studio-v146-Portable.exe)** · [Release notes and checksums](https://github.com/KangoorDev/kmz-studio/releases/tag/v146)
@@ -50,3 +52,9 @@ Map editing is local. Basemaps, place search, road routing, online elevation and
 [Build and test on Windows](installer/BUILD.md) · [Report an issue](https://github.com/KangoorDev/kmz-studio/issues) · [Third-party notices](licenses/)
 
 Please use a small example when reporting issues. Remove personal coordinates, map paths and credentials before sharing files.
+
+## License
+
+KMZ Studio, including the Chrome extension and the original source code and binaries of v146, is available under the [MIT License](LICENSE). You may use, modify and redistribute it, including commercially. Keep the copyright and permission notices in all copies or substantial portions of the software.
+
+Third-party components retain their [own licenses](licenses/). Map data and online services are subject to their providers' terms.

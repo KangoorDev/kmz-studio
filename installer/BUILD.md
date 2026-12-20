@@ -24,11 +24,11 @@ $out = Join-Path (Split-Path $src) dist
   --name "KMZ Studio v146 Portable" --distpath "$out" `
   --icon "$src/launcher/Studio.ico" --version-file "$src/launcher/version.txt" `
   --add-data "$src/english.json:." --add-data "$src/chrome-extension:chrome-extension" `
-  --add-data "$src/launcher/Studio.ico:launcher" --add-data "$src/licenses:licenses" `
+  --add-data "$src/launcher/Studio.ico:launcher" --add-data "$src/licenses:licenses" --add-data "$src/LICENSE:." `
   "$src/edytor_kmz.py"
 makensis.exe installer\Setup.nsi
 ```
 
-The installer packages the same executable under the installed name KMZ Studio.exe. The public release names replace spaces with hyphens. Calculate SHA-256 checksums after naming both files. Only publish the two production EXEs and their checksums.
+The installer packages the same executable under the installed name KMZ Studio.exe. The public release names replace spaces with hyphens. Calculate SHA-256 checksums after naming both files. Publish the two production EXEs, their checksums and a copy of the repository LICENSE as LICENSE.txt.
 
 For an isolated installer test use `makensis.exe /DQA installer\Setup.nsi`. Copy the QA executable to an empty test directory first. It installs under that directory and uses a separate HKCU Software key named KMZStudio-QA-v146. Check that the key does not already exist. Run the test uninstaller afterwards. Never publish QA-Setup.exe.
