@@ -1,56 +1,63 @@
+[![KMZ Studio – Your maps. Your routes. Your rules.](docs/brand/banner.webp)](https://kangoordev.github.io/kmz-studio/)
+
+**English** · [Polski](README.pl.md)　|　[Website](https://kangoordev.github.io/kmz-studio/) · [Try the interactive loop](https://kangoordev.github.io/kmz-studio/#demo) · [Releases](https://github.com/KangoorDev/kmz-studio/releases)
+
 # KMZ Studio
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-087965.svg)](LICENSE)
+**A free, open-source KMZ, KML and GPX route editor for Windows.** Pick two points to cut out a section, sort a mixed layer by color, and preview the entire ride before exporting a continuous GPX track.
 
-A Windows desktop editor for **KMZ, KML and GPX**. Draw routes, organize map layers, and turn separate lines into a continuous ride you can preview before exporting.
+## Download v148 for Windows x64
 
-**[Download Setup](https://github.com/KangoorDev/kmz-studio/releases/download/v148/KMZ-Studio-v148-Setup.exe)** · **[Download Portable](https://github.com/KangoorDev/kmz-studio/releases/download/v148/KMZ-Studio-v148-Portable.exe)** · [Release notes and checksums](https://github.com/KangoorDev/kmz-studio/releases/tag/v148)
-
-Both builds run on 64-bit Windows with Python included. The interface starts in English. Polish is available in **Settings → Windows and Street View** after restarting.
-
-![KMZ Studio showing a selected section of a sample loop, its elevation profile and map layers](docs/editor.png)
-
-## Choose a build
-
-| Build | How to use it |
+| Build | Which one should I choose? |
 | --- | --- |
-| **Setup** | Install for your Windows account. Adds a Start menu shortcut, optional desktop shortcut, an **Open with** entry for KMZ files and an uninstaller. Your default map application stays unchanged. |
-| **Portable** | Run the EXE directly. No installation step. Settings and caches are still saved in your Windows user profile. |
+| **[Download Setup](https://github.com/KangoorDev/kmz-studio/releases/download/v148/KMZ-Studio-v148-Setup.exe)** | For regular use. Adds a Start menu shortcut, an optional desktop shortcut, an **Open with** entry for KMZ files and an uninstaller. Keeps your current default map app. |
+| **[Download Portable](https://github.com/KangoorDev/kmz-studio/releases/download/v148/KMZ-Studio-v148-Portable.exe)** | To try the app without installing it. Run the EXE directly. Settings and caches are saved in your Windows user profile. |
 
-Both builds are unsigned. The release includes `SHA256SUMS.txt`. To compare a download with the published checksum, run `Get-FileHash .\KMZ-Studio-v148-Setup.exe` in PowerShell from the download folder, substituting the Portable filename if needed.
+Both builds include Python. The interface starts in English. To switch to Polish, choose **Settings → Windows and Street View**, save your language choice and restart the app.
+
+Both builds are unsigned. Compare the output of `Get-FileHash .\KMZ-Studio-v148-Setup.exe` in PowerShell with [SHA256SUMS.txt in the v148 release](https://github.com/KangoorDev/kmz-studio/releases/tag/v148). Substitute the Portable filename if needed.
+
+![KMZ Studio showing a sample loop, map layers and a table of route sections](docs/editor.png)
 
 ## Try a loop in a minute
 
-1. Download the [sample KMZ](https://raw.githubusercontent.com/KangoorDev/kmz-studio/main/Examples/Example.kmz) and open it in KMZ Studio.
-2. Click a line to highlight it. **Ctrl + click** adds lines to a selection. Use the checkboxes in the table or drag a selection area on the map for larger sets.
-3. Choose **Export GPX → Prepare continuous GPX route**. Use the whole map, then choose **Loop**.
-4. Select **Simulate ride**. The orange approach is used twice, once on the way out and once on the way back. Review any red sections before saving the GPX.
+What if the only way to reach a loop is also the way home? Draw that road once on your map and ride it twice in your GPX track. [Watch the interactive example](https://kangoordev.github.io/kmz-studio/#demo) or try it in the editor.
 
-![Ride preview with a shared approach marked twice and direction arrows along a loop](docs/ride.png)
+1. Download the [sample KMZ](https://raw.githubusercontent.com/KangoorDev/kmz-studio/main/Examples/Example.kmz) and open it in KMZ Studio.
+2. Choose **Export GPX → Prepare continuous GPX route**. Use the whole map and select **Loop**.
+3. Click **Simulate ride**. Watch the marker travel along the orange section in both directions.
+4. Review any red sections before saving. Download the [example GPX](https://raw.githubusercontent.com/KangoorDev/kmz-studio/main/Examples/Example.gpx) to compare tracks.
+
+![Ride preview showing the direction of travel and a shared approach used twice](docs/ride.png)
 
 ## Editing a map
 
+Click a line to highlight it. **Ctrl + click** adds lines to a selection. You can also drag a selection area on the map or check rows in the table. Use **Ctrl+C** and **Ctrl+V** to copy between tabs.
+
+### Split a line or extract a section
+
+Right-click a line at the cut and choose **Split here**. To isolate a stretch in the middle, choose **Extract section** and click the second boundary on the same line. The orange preview shows which part you picked. Use two boundaries on a closed loop.
+
+**Join** turns touching sections into one line. **Group** keeps separate sections together without drawing connections between them.
+
 ### Sort a mixed layer by color
 
-To sort a mixed layer by color, set the layer and search filters and choose **Select by color** below the table. Click one or more colors to check the matching lines. The selection replaces any previous checks. Set a destination under **Lines → Layer** and click **Move to layer**. Clear **Use layer color** first to preserve the original colors.
+1. Set the layer and search filters to narrow down the list.
+2. Choose **Select by color** below the table. Pick one or more colors to check the matching lines. This replaces any previous checks.
+3. Choose a destination under **Lines → Layer**. Clear **Use layer color** to keep the original colors, then click **Move to layer**.
 
-![Selecting multiple line colors and viewing match counts](docs/select-by-color.png)
+![Selecting several line colors and viewing match counts](docs/select-by-color.png)
 
-### Route tools
+### Routing and custom rules
 
-- Open multiple maps in tabs and copy lines between them with **Ctrl+C** and **Ctrl+V**.
-- Draw manually, follow roads by bike or on foot, or route along lines in a KMZ. Drag points to adjust a route.
-- Split a line, join touching lines into one, or group separate pieces without drawing connections between them.
-- Match a [GPX track](Examples/Example.gpx) to a reference KMZ, review unmatched sections, add kilometer markers or generate a loop.
-- Start with the empty **Neutral** profile. Set up your own layers, routing priorities, suggested names and actions under **Settings → Profiles and layers**. Saving a profile and applying it to a map are separate actions.
-
-### Keep a line’s existing style
-
-In **Settings → Suggestions and actions**, edit a name suggestion. Use **Unchanged** independently for the color, width and destination layer. For example, a suggestion can turn a solid line into a dashed one while keeping its current color, thickness and layer.
+- Draw manually, follow roads by bike or on foot, or route along lines in a KMZ. Drag points to adjust the route.
+- Match a GPX track to a reference KMZ, review unmatched sections, add kilometer markers or generate a random loop.
+- Start with the empty **Neutral** profile. Set up layers and routing priorities under **Settings → Profiles and layers**. Saving a profile and applying it to a map are separate actions.
+- In **Suggestions and actions**, assign an action to a suggested name. For example, switch a line to dashed while keeping its style. You can set color, width and destination layer to **Unchanged** independently.
 
 ## Optional Chrome extension
 
-Drag **View in Street View** to a location on the map. The optional extension manages Chrome window placement and the panorama/map split.
+Drag **View in Street View** to a location on the map. The optional extension manages Chrome window placement and the split between the panorama and the map.
 
 1. Launch KMZ Studio once. Open **Settings → Windows and Street View** and locate the extension folder.
 2. In Chrome, open `chrome://extensions` and turn on **Developer mode**.
@@ -61,12 +68,12 @@ Drag **View in Street View** to a location on the map. The optional extension ma
 
 Map editing is local. Basemaps, place search, road routing, online elevation and Street View use external services. GraphHopper is optional and requires your own API key. [Review services and local data](SERVICES.md).
 
-[Build and test on Windows](installer/BUILD.md) · [Report an issue](https://github.com/KangoorDev/kmz-studio/issues) · [Third-party notices](licenses/)
+[Build and test on Windows](installer/BUILD.md) · [Report an issue](https://github.com/KangoorDev/kmz-studio/issues) · [Logo and banner](docs/brand/)
 
-Please use a small example when reporting issues. Remove personal coordinates, map paths and credentials before sharing files.
+Please share a small example when reporting issues. Remove personal coordinates, map paths and credentials before sharing files.
 
 ## License
 
-KMZ Studio, including its Chrome extension, original source code and Windows builds, is available under the [MIT License](LICENSE). You may use, modify and redistribute it, including commercially. Keep the copyright and permission notices in all copies or substantial portions of the software.
+The [MIT License](LICENSE) lets you use, modify and redistribute KMZ Studio and its Chrome extension, including commercially. Keep the copyright and permission notices in all copies or substantial portions of the software.
 
-Third-party components retain their [own licenses](licenses/). Map data and online services are subject to their providers' terms.
+Third-party components retain their [own licenses](licenses/). Map data and online services are subject to their providers’ terms.

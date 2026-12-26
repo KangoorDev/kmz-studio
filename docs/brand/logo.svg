@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="name">
+  <title id="name">KMZ Studio</title>
+  <rect x="1" y="1" width="126" height="126" rx="31" fill="#004e3d"/>
+  <path d="M1 88 38 41Q43 34 49 40L68 58 99 23Q104 17 111 24L127 41V96Q127 127 96 127H32Q1 127 1 96Z" fill="#087965"/>
+  <path d="M1 105 27 81 53 102Q58 106 64 101L100 68 127 86V96Q127 127 96 127H32Q6 127 1 105" fill="#035b49"/>
+  <path d="M26 94 48 53Q51 47 56 52L73 70Q77 74 80 68L101 31" fill="none" stroke="#fff9e9" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="26" cy="94" r="13" fill="#fff9e9"/>
+  <circle cx="26" cy="94" r="5.5" fill="#004e3d"/>
+  <circle cx="101" cy="31" r="14" fill="#ff581c" stroke="#fff9e9" stroke-width="5"/>
+  <circle cx="101" cy="31" r="5" fill="#fff9e9"/>
+</svg>
