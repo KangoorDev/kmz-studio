@@ -17,7 +17,7 @@ Both builds include Python. The interface starts in English. To switch to Polish
 
 Both builds are unsigned. Compare the output of `Get-FileHash .\KMZ-Studio-v148-Setup.exe` in PowerShell with [SHA256SUMS.txt in the v148 release](https://github.com/KangoorDev/kmz-studio/releases/tag/v148). Substitute the Portable filename if needed.
 
-![KMZ Studio showing a sample loop, map layers and a table of route sections](docs/editor.png)
+![KMZ Studio v148 showing a sample loop, map layers and a table of route sections](docs/editor.png)
 
 ## GPX or KMZ?
 

@@ -17,7 +17,7 @@ Obie wersje zawierają Pythona. Przy pierwszym uruchomieniu interfejs jest po an
 
 Pliki EXE nie mają podpisu cyfrowego. Porównaj wynik polecenia `Get-FileHash .\KMZ-Studio-v148-Setup.exe` w PowerShell z plikiem [SHA256SUMS.txt w wydaniu v148](https://github.com/KangoorDev/kmz-studio/releases/tag/v148). Dla wersji Portable wpisz nazwę pobranego pliku.
 
-![Edytor z przykładową pętlą, warstwami i tabelą odcinków](docs/editor.png)
+![KMZ Studio v148 z przykładową pętlą, warstwami i tabelą odcinków](docs/pl/editor.png)
 
 ## GPX czy KMZ?
 
@@ -33,7 +33,7 @@ Co się stanie, gdy do pętli dojeżdżasz tą samą drogą, którą wracasz? Na
 3. Kliknij **Symuluj przejazd**. Zobacz, jak znacznik pokonuje pomarańczowy odcinek w obu kierunkach.
 4. Przed zapisem sprawdź ewentualne czerwone fragmenty. Dla porównania możesz pobrać [gotowy ślad GPX](https://raw.githubusercontent.com/KangoorDev/kmz-studio/main/Examples/Example.gpx).
 
-![Symulacja przejazdu z kierunkiem jazdy i wspólnym odcinkiem w obu kierunkach](docs/ride.png)
+![Symulacja przejazdu z kierunkiem jazdy i wspólnym odcinkiem w obu kierunkach](docs/pl/ride.png)
 
 ## Praca na mapie
 
@@ -51,7 +51,7 @@ Kliknij linię prawym przyciskiem w miejscu cięcia i wybierz **Podziel tutaj**.
 2. Pod tabelą kliknij **Zaznacz według koloru**. Wybierz jeden lub kilka kolorów. Nowy wybór zastąpi poprzednie zaznaczenie.
 3. W **Odcinki → Warstwa** wybierz miejsce docelowe. Aby zachować pierwotne kolory, odznacz **Użyj koloru warstwy**. Kliknij **Przenieś do warstwy**.
 
-![Wybór kilku kolorów i liczba pasujących odcinków](docs/select-by-color.png)
+![Wybór kilku kolorów i liczba pasujących odcinków](docs/pl/select-by-color.png)
 
 ### Trasowanie i własne reguły
 
