@@ -72,7 +72,7 @@ class Ride(tk.Toplevel):
         super().__init__(host)
         self.host=host
         self.model=host.map
-        self.title('KMZ Studio v146  ·  '+scope+f'  ·  {len(paths)}')
+        self.title('KMZ Studio v148  ·  '+scope+f'  ·  {len(paths)}')
         self.geometry(f'{min(1220,self.winfo_screenwidth()-40)}x{min(820,self.winfo_screenheight()-90)}')
         self.transient(host)
         self.protocol('WM_DELETE_WINDOW',self.close)

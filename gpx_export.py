@@ -64,7 +64,7 @@ def export_gpx(model, output):
     output = Path(output)
     if output.suffix.lower() != '.gpx':
         raise ValueError('Wybierz nazwę pliku z rozszerzeniem .gpx.')
-    root = ET.Element('gpx', {'xmlns': GPX_NAMESPACE, 'version': '1.1', 'creator': 'KMZ Studio v146'})
+    root = ET.Element('gpx', {'xmlns': GPX_NAMESPACE, 'version': '1.1', 'creator': 'KMZ Studio v148'})
     metadata = ET.SubElement(root, 'metadata')
     ET.SubElement(metadata, 'name').text = model.path.stem
     tracks = []

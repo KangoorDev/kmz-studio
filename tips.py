@@ -32,7 +32,7 @@ TEXT = {
 'Części grupy…':('Wybierz na mapie jeden fragment grupy do edycji lub usunięcia.','Pick a group part to edit or delete.'),
 'Przelicz':('Wyznacz ponownie szkic według bieżących ustawień.','Recalculate the sketch with the current routing settings.'),
 'Zatwierdź trasę':('Zastosuj szkic w pamięci. Plik zapiszesz oddzielnie.','Apply the sketch in memory. Save the file separately.'),
-'Przenieś do warstwy':('Przenieś aktywne obiekty do wybranej warstwy.','Move active objects to the selected layer.'),
+'Przenieś do warstwy':('Przenieś aktywny obiekt lub zaznaczone w tabeli odcinki widoczne po filtrowaniu.','Move the active object or the checked lines visible after filtering.'),
 'Wybierz kolor…':('Otwórz paletę z kolorami warstw. Kolor zatwierdzisz osobno.','Open the layer palette. Apply the color separately.'),
 'Zastosuj kolor':('Zmień kolor aktywnych obiektów bez przenoszenia ich między warstwami.','Recolor active objects while keeping their layers.'),
 'Obejrzyj w Street View':('Przeciągnij przycisk na miejsce na mapie, aby otworzyć panoramę Google.','Drag the button onto the map to open a Google panorama.'),

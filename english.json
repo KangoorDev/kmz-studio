@@ -374,7 +374,7 @@
   "Program liczy dystans wzdłuż zaznaczonych linii bez pliku GPX. „Odwróć kierunek” zmienia kierunek jazdy. „Przejazd tam i z powrotem” dolicza powrót tą samą drogą.": "Distances follow the selected lines. Choose Reverse direction or include the return leg along the same route.",
   "Wszystkie zmiany zapisane.": "All changes saved.",
   "Masz niezapisane zmiany.": "Unsaved changes.",
-  "KMZ Studio v146  ·  Ustawienia": "KMZ Studio v146  ·  Settings",
+  "KMZ Studio v148  ·  Ustawienia": "KMZ Studio v148  ·  Settings",
   "Wybierz GPX, aby oznaczyć kierunek jazdy. Dystans możesz liczyć po śladzie GPX lub poprawionej trasie KMZ. ": "Read direction from GPX. Measure the recorded or corrected route. ",
   "Podświetl linię lub zaznacz odcinki jednej trasy albo pętli. Wybierz kierunek i odstęp między strzałkami. GPX nie jest potrzebny. ": "Select parts of a single route, choose direction and spacing. No GPX needed. ",
   "Pokazuje lub ukrywa strzałki z kilometrażem w podglądzie mapy. Ukryte oznaczenia pozostają w eksportowanym pliku KMZ.": "Show or hide distance markers in the preview. Hidden markers still export to KMZ.",

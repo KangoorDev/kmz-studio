@@ -189,17 +189,42 @@ class Action(simpledialog.Dialog):
         self.flip.grid(row=4,column=1,sticky='w',padx=5,pady=(0,4))
         self.defaults=ttk.Label(master,style='Small.TLabel')
         self.defaults.grid(row=5,column=0,columnspan=3,sticky='w',padx=5,pady=(1,3))
-        tk.Frame(master,height=1,background=BORDER).grid(row=6,columnspan=3,sticky='ew',padx=5,pady=7)
+        tk.Frame(master,height=1,background=BORDER).grid(row=6,columnspan=4,sticky='ew',padx=5,pady=7)
         self.color=entry(master,7,tr('Kolor (#RRGGBB)'),a.get('color',''))
-        ttk.Button(master,text=tr('Wybierz kolor…'),command=lambda:choose(self.color,self.parent)).grid(row=7,column=2,padx=4)
-        width=a.get('width',profiles.line_width(self.parent.host.markings))
-        self.width=entry(master,8,tr('Grubość (px)'),both(f'{width:g}'.replace('.',','),f'{width:g}'))
+        self.palette=ttk.Button(master,text=tr('Wybierz kolor…'),command=lambda:choose(self.color,self.parent))
+        self.palette.grid(row=7,column=2,padx=4)
+        width=a.get('width')
+        self.width=entry(master,8,tr('Grubość (px)'),''
+                         if width is None else both(f'{width:g}'.replace('.',','),f'{width:g}'))
         self.target=entry(master,9,tr('Przenieś do warstwy'),a.get('target',''),self.parent.layers['values'])
-        ttk.Label(master,text=tr('Puste pola zachowują kolor, grubość i warstwę. Wpisz nową nazwę warstwy, aby utworzyć ją przy użyciu podpowiedzi.'),
-                  wraplength=480,justify='left',style='Small.TLabel').grid(row=10,columnspan=3,sticky='w',padx=5,pady=(5,0))
+        self.width.grid_configure(columnspan=2)
+        self.target.grid_configure(columnspan=2)
+        self.keep={}
+        self.keep_boxes={}
+        for number,key in enumerate(('color','width','target'),start=7):
+            self.keep[key]=tk.BooleanVar(master=self,value=not a.get(key))
+            box=ttk.Checkbutton(master,text=tr('Bez zmian'),variable=self.keep[key],
+                                command=lambda key=key:self.sync_override(key))
+            box.grid(row=number,column=3,sticky='w',padx=(8,5),pady=5)
+            self.keep_boxes[key]=box
+            self.sync_override(key)
+        ttk.Label(master,text=both(
+            'Odznacz „Bez zmian”, aby ustawić wartość. Wpisanie nowej warstwy utworzy ją przy użyciu podpowiedzi.',
+            'Clear “Unchanged” to set a value. A new layer name creates that layer when the suggestion is used.'),
+            wraplength=530,justify='left',style='Small.TLabel').grid(row=10,columnspan=4,sticky='w',padx=5,pady=(5,0))
         self.kind.bind('<<ComboboxSelected>>',self.sync)
         self.sync()
         return self.name
+    def sync_override(self,key):
+        field=getattr(self,key)
+        keep=self.keep[key].get()
+        state='disabled' if keep else 'normal'
+        field.configure(state=state)
+        if key=='color':self.palette.configure(state=state)
+        if key=='width' and not keep and not field.get().strip():
+            value=profiles.line_width(self.parent.host.markings)
+            field.insert(0,both(f'{value:g}'.replace('.',','),f'{value:g}'))
+
     def buttonbox(self):
         bar=ttk.Frame(self,padding=(14,4,14,12))
         bar.pack(fill='x')
@@ -235,9 +260,16 @@ class Action(simpledialog.Dialog):
             if not name or (name!=self.initial and name in self.parent.names()):raise ValueError(tr('Podaj unikalną nazwę.'))
             kind=self.kind.current()
             group=self.GROUPS[kind]
-            a=dict(kind=kind,color=self.color.get().strip(),target=self.target.get().strip())
-            if self.width.get().strip():
-                a['width']=marking_values('width',[self.width.get()])[0]
+            a=dict(kind=kind)
+            for key in ('color','width','target'):
+                if self.keep[key].get():continue
+                value=getattr(self,key).get().strip()
+                if not value:continue
+                if key=='color' and not normalize(value):
+                    raise ValueError(tr('Wpisz kolor w formacie #RRGGBB.'))
+                if key=='width':value=marking_values('width',[value])[0]
+                if key=='color' and not value.startswith('#'):value='#'+value
+                a[key]=value
             if group:
                 rows=self.params[group]
                 defaults=self.parent.host.markings[group]
@@ -302,7 +334,7 @@ class Settings(tk.Toplevel):
     def __init__(self,host):
         super().__init__(host)
         self.host=host
-        self.title(tr('KMZ Studio v146  ·  Ustawienia'))
+        self.title(tr('KMZ Studio v148  ·  Ustawienia'))
         self.transient(host)
         self.resizable(True,True)
         self.data=deepcopy(host.preferences)
@@ -455,7 +487,7 @@ class Settings(tk.Toplevel):
         button(row(services),tr('Ustaw, zmień lub usuń klucz…'),self.key)
         button(row(services),tr('Konto GraphHopper ↗'),lambda:webbrowser.open('https://graphhopper.com/dashboard/'))
         ttk.Label(services,text=tr('Zmiana klucza jest zapisywana od razu na tym komputerze. Klucz nie jest częścią eksportowanego profilu. Auto korzysta z GraphHoppera, a przy braku klucza lub limitu z OSRM.'),wraplength=475).pack(anchor='w',pady=12)
-        ttk.Label(services,text='KMZ Studio v146  ·  Windows',style='Muted.TLabel').pack(anchor='w')
+        ttk.Label(services,text='KMZ Studio v148  ·  Windows',style='Muted.TLabel').pack(anchor='w')
         footer=ttk.Frame(self,padding=(10,0,10,8))
         footer.pack(fill='x')
         button(footer,tr('Zamknij'),self.close)
@@ -856,7 +888,7 @@ class Settings(tk.Toplevel):
         for doc in app.documents.values():profiles.attach(app,doc['model'])
         if app.map:
             profiles.attach(app,app.map)
-            app.title('KMZ Studio v146  ·  '+tr('Profil')+' — '+app.map.profile_name)
+            app.title('KMZ Studio v148  ·  '+tr('Profil')+' — '+app.map.profile_name)
             app.route_planner.sync_name_options(force=True)
             app.route_planner.kmz_network=None
     def save_profile(self):
@@ -917,7 +949,7 @@ class Settings(tk.Toplevel):
                 app.selected_arrow=None
                 app.refresh()
             app.route_planner.sync_name_options(force=True)
-            app.title('KMZ Studio v146  ·  '+tr('Profil')+' — '+app.map.profile_name)
+            app.title('KMZ Studio v148  ·  '+tr('Profil')+' — '+app.map.profile_name)
             app.status.configure(text=tr('Zaktualizowano warstwy mapy. Wyeksportuj KMZ, aby zapisać zmiany w pliku.')
                                  if change else both(f'Zastosowano profil „{self.current}”.',f'Applied profile “{self.current}”.'))
         if self.windows_changed():

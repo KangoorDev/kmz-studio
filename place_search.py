@@ -42,7 +42,7 @@ def lookup(query):
     # Never send the active map or viewport coordinates.
     params = urlencode(dict(q=query,limit=8))
     server = os.environ.get('KMZ_PHOTON_URL','https://photon.komoot.io/api/')
-    req = Request(server+'?'+params,headers={'User-Agent':'KMZ-Studio/146 (Windows desktop)',
+    req = Request(server+'?'+params,headers={'User-Agent':'KMZ-Studio/148 (Windows desktop)',
                                            'Accept-Language':both('pl','en')})
     with urlopen(req, timeout=16) as response:
         return parse_places(json.loads(response.read(1024*1024)))

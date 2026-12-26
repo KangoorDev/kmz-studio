@@ -131,7 +131,7 @@ class DocumentTabsMixin:
             self.active_document=key;self.map=doc['model'];self.file_tabs.select(key)
             from studio_profiles import attach
             attach(self,self.map)
-            self.title('KMZ Studio v146  ·  '+tr('Profil')+' — '+self.map.profile_name)
+            self.title('KMZ Studio v148  ·  '+tr('Profil')+' — '+self.map.profile_name)
             self.map_view.show_directions.set(state.get('show_directions',True))
             self.checked=set(state.get('checked',()));self.selected_arrow=None
             self.preview_row=None;self.active_rows=set()
@@ -270,7 +270,7 @@ class DocumentTabsMixin:
         if self.documents:
             self.activate_document(list(self.documents)[min(at,len(self.documents)-1)],capture=False)
         else:
-            self.title('KMZ Studio v146')
+            self.title('KMZ Studio v148')
             self.map=None;self.checked.clear();self.preview_row=None;self.active_rows=set();self.selected_arrow=None
             self.table.delete(*self.table.get_children());self.visible=[];self.visible_ids.clear()
             self.layer.configure(values=[tr('Wszystkie warstwy')]);self.layer.current(0)
@@ -278,7 +278,7 @@ class DocumentTabsMixin:
             self.query.set('');self.reset_color();self.filename.configure(text=tr('Nie wybrano pliku'))
             self.map_view.set_data(self.map_class.empty(),[],set());self.map_view.elevation_panel.hide()
             self.route_planner.sync()
-            for name in ('save_button','export_gpx_button','undo_button','redo_button','copy_document_button','close_document_button',
+            for name in ('save_button','export_gpx_button','undo_button','redo_button','copy_document_button','close_document_button','select_color_button',
                          'dash_button','solid_button','style_button','layer_button','arrow_button','remove_arrow_button','width_button',
                          'group_button','join_button','stair_button','restore_stair_button','continuity_button','loop_button','street_button'):
                 getattr(self,name).configure(state='disabled')

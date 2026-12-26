@@ -4,7 +4,7 @@ import ctypes
 import os
 import sys
 
-APP_NAME='KMZ Studio v146'
+APP_NAME='KMZ Studio v148'
 PROG_ID='KMZStudio.Map'
 CAPABILITIES=r'Software\KMZStudio\Capabilities'
 
@@ -12,7 +12,7 @@ CAPABILITIES=r'Software\KMZStudio\Capabilities'
 def registration_values(folder,python):
     folder=Path(folder).resolve();python=Path(python).resolve()
     script=folder/'edytor_kmz.py'
-    launcher=Path(sys.executable) if getattr(sys,'frozen',False) else folder/'KMZ Studio v146.exe'
+    launcher=Path(sys.executable) if getattr(sys,'frozen',False) else folder/'KMZ Studio v148.exe'
     if launcher.is_file():
         icon=launcher
         command=f'"{launcher}" "%1"'
@@ -24,7 +24,7 @@ def registration_values(folder,python):
         command=f'"{python}" "{script}" "%1"'
     base='Software\\Classes\\'+PROG_ID
     return [
-        (base,'','Mapa KMZ — KMZ Studio v146'),
+        (base,'','Mapa KMZ — KMZ Studio v148'),
         (base+r'\Application','ApplicationName',APP_NAME),
         (base+r'\Application','ApplicationDescription','Edytor tras i map KMZ'),
         (base+r'\DefaultIcon','',f'"{icon}",0'),

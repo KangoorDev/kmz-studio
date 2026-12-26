@@ -20,6 +20,7 @@ import unicodedata
 import tkinter as tk
 from tkinter import filedialog, messagebox, simpledialog, ttk
 from color_palette import ColorDialog
+from color_selection import ColorSelection, color_groups
 from map_view import MapView, line_style
 from elevation import load_elevation_profiles
 from gpx_export import export_gpx
@@ -1706,7 +1707,7 @@ class App(DocumentTabsMixin,tk.Tk):
         if icon.is_file():
             try:self.iconbitmap(default=str(icon))
             except tk.TclError:pass
-        self.title('KMZ Studio v146')
+        self.title('KMZ Studio v148')
         # Tk geometry is the client area. Reserve space for the Windows frame.
         frame_width,frame_height = 16,39
         left,top,right,bottom = 0,0,self.winfo_screenwidth(),self.winfo_screenheight()-50
@@ -1764,7 +1765,7 @@ class App(DocumentTabsMixin,tk.Tk):
         emblem.create_oval(6,21,10,25,fill=SURFACE,outline='')
         emblem.create_oval(23,6,27,10,fill=SURFACE,outline='')
         emblem.pack(side='left',padx=(0,10))
-        ttk.Label(brand,text='KMZ Studio v146',style='Title.TLabel').pack(side='left')
+        ttk.Label(brand,text='KMZ Studio v148',style='Title.TLabel').pack(side='left')
         actions=ttk.Frame(header)
         actions.grid(row=0,column=2,sticky='e')
         self.save_button = ttk.Button(actions,text=tr('Eksportuj KMZ…'),style='Accent.TButton',command=self.save_file,state='disabled')
@@ -1932,7 +1933,12 @@ class App(DocumentTabsMixin,tk.Tk):
         self.select_all_button=ttk.Button(controls,text=tr('Zaznacz wszystkie'),style='Compact.TButton',command=self.select_all_visible)
         clear_selection=ttk.Button(controls,text=tr('Odznacz wszystkie'),style='Compact.TButton',command=self.clear)
         self.copy_document_button=ttk.Button(controls,text=tr('Kopiuj do innej mapy…'),style='Compact.TButton',command=self.copy_to_document,state='disabled')
-        table_actions=(self.select_all_button,clear_selection,group_continuous,group_parts,self.copy_document_button)
+        self.select_color_button=ttk.Button(controls,text=both('Zaznacz według koloru…','Select by color…'),
+            style='Compact.TButton',command=self.select_by_color,state='disabled')
+        self.select_color_button.studio_tip=both(
+            'Wybierz kolory odcinków widocznych w tabeli. Uwzględnia filtr warstwy i wyszukiwanie.',
+            'Check visible lines by color. Both the layer and search filters apply.')
+        table_actions=(self.select_all_button,self.select_color_button,clear_selection,group_continuous,group_parts,self.copy_document_button)
         def layout_table_actions(available):
             remaining=available
             row=column=0
@@ -2816,6 +2822,9 @@ class App(DocumentTabsMixin,tk.Tk):
         self.update_history_buttons()
         self.filename.configure(text=self.map.path.name+(both(' — niezapisane zmiany',' — unsaved') if dirty else ''))
         self.update_document_tabs()
+        can_select_color=(not self.visible_ids.isdisjoint(self.map.groupable_ids)
+                          and not self.route_planner.active and not self.group_picker.active)
+        self.select_color_button.configure(state='normal' if can_select_color else 'disabled')
         group_selection=self.map.groupable_ids & self.checked
         self.join_button.configure(state='normal' if len(group_selection)>=2 and group_selection==self.checked else 'disabled')
         self.group_button.configure(state='normal' if len(group_selection)>=2 else 'disabled')
@@ -2998,6 +3007,23 @@ class App(DocumentTabsMixin,tk.Tk):
         self.refresh()
         self.table.focus_set()
 
+    def select_by_color(self):
+        if self.map is None or self.document_busy():return
+        if self._query_refresh is not None:self.refresh()
+        groups=color_groups(self.visible)
+        if not groups:return
+        model,root=self.map,self.map.root
+        result=ColorSelection(self,groups).result
+        if not result or self.map is not model or model.root is not root or self.document_busy():return
+        self.select_map_area(result)
+        if self.checked:
+            self.table.see(str(min(self.checked)))
+            self.table.focus_set()
+            count=len(self.checked)
+            self.status.configure(text=both(
+                f'Zaznaczone odcinki: {count}. Wybierz warstwę docelową i kliknij „Przenieś do warstwy”.',
+                f'Lines selected: {count}. Choose a destination and click “Move to layer”.'))
+
     def select_map_area(self,indices,add=False):
         if self.map is None or self.document_busy():return
         selected=self.visible_ids.intersection(self.map.selectable_ids,indices)
@@ -3022,10 +3048,15 @@ class App(DocumentTabsMixin,tk.Tk):
         self.checked.clear()
         self.update_count()
 
+    def layer_move_ids(self):
+        # Keep the existing single-preview workflow. A batch has no preview.
+        return self.operation_ids() or (self.checked & self.visible_ids)
+
     def sync_style_buttons(self):
-        ready = self.map is not None and bool(self.operation_ids()) and not self.document_busy()
-        self.style_button.configure(state='normal' if ready and self.custom_color else 'disabled')
-        self.layer_button.configure(state='normal' if ready and self.target.current()>0 else 'disabled')
+        ready = self.map is not None and not self.document_busy()
+        self.style_button.configure(state='normal' if ready and self.operation_ids() and self.custom_color else 'disabled')
+        movable=self.layer_move_ids() if ready else set()
+        self.layer_button.configure(state='normal' if movable and self.target.current()>0 else 'disabled')
 
     def pick_color(self):
         current=self.custom_color
@@ -3086,7 +3117,13 @@ class App(DocumentTabsMixin,tk.Tk):
             messagebox.showerror(tr('Nie udało się zmienić linii'),str(error),parent=self)
 
     def apply_edit(self, operation):
-        selected={row['id'] for row in self.map.rows if row['groupable'] and row['id'] in self.checked} if operation=='group' and self.map else self.operation_ids()
+        if operation=='layer':
+            if self._query_refresh is not None:self.refresh()
+            selected=self.layer_move_ids()
+        elif operation=='group' and self.map:
+            selected=self.checked & self.map.groupable_ids
+        else:
+            selected=self.operation_ids()
         if not self.map or not selected or self.busy:
             return
         name = ''
@@ -3156,7 +3193,7 @@ class App(DocumentTabsMixin,tk.Tk):
             self.route_planner.kmz_network=None
             if previous!=self.map.profile_name:
                 profiles.attach(self,self.map)
-                self.title('KMZ Studio v146  ·  '+tr('Profil')+' — '+self.map.profile_name)
+                self.title('KMZ Studio v148  ·  '+tr('Profil')+' — '+self.map.profile_name)
                 self.route_planner.sync_name_options(force=True)
                 if not getattr(self.map,'new_document',False):
                     self.preferences['maps'][str(self.map.path)]=self.map.profile_name

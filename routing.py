@@ -104,7 +104,7 @@ def _request(a,b,profile,engine,opener,timeout,cancel,api_key,balance):
             ('instructions','false'),('elevation','true'),('key',api_key)])
         url='https://graphhopper.com/api/1/route?'+query
     request=urllib.request.Request(url,headers={
-        'User-Agent':'KMZ-Studio/146 (Windows desktop route planner)',
+        'User-Agent':'KMZ-Studio/148 (Windows desktop route planner)',
         'Accept':'application/geo+json, application/json'})
     if engine == 'OSRM':
         _reserve_osrm(cancel)

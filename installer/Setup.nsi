@@ -7,15 +7,15 @@ ManifestDPIAware true
 !include "Sections.nsh"
 !include "FileFunc.nsh"
 !define APP "KMZ Studio"
-!define VERSION "146"
+!define VERSION "148"
 !define APP_EXE "KMZ Studio.exe"
-!define EXE_IN "KMZ Studio v146 Portable.exe"
+!define EXE_IN "KMZ Studio v148 Portable.exe"
 !ifndef DIST
   !define DIST "..\..\dist"
 !endif
 !ifdef QA
   ; Use separate paths and keys for a test build, never the real associations.
-  !define ROOT "Software\KMZStudio-QA-v146\"
+  !define ROOT "Software\KMZStudio-QA-v148\"
   !define APPDIR "$EXEDIR\QA-Studio"
   !define START "$INSTDIR\QA-Start"
   !define DESK "$INSTDIR\QA-Desktop"
@@ -25,7 +25,7 @@ ManifestDPIAware true
   !define APPDIR "$LOCALAPPDATA\Programs\KMZ Studio"
   !define START "$SMPROGRAMS"
   !define DESK "$DESKTOP"
-  OutFile "${DIST}\KMZ Studio v146 Setup.exe"
+  OutFile "${DIST}\KMZ Studio v148 Setup.exe"
 !endif
 !define ARP "${ROOT}Microsoft\Windows\CurrentVersion\Uninstall\KMZStudio"
 !define PROGID "KMZStudio.Installed.Map"
@@ -33,19 +33,19 @@ ManifestDPIAware true
 !define OPENWITH "${ROOT}Classes\.kmz\OpenWithProgids"
 !define CAPS "${ROOT}KMZStudioInstalled\Capabilities"
 !define REGISTERED "${ROOT}RegisteredApplications"
-Name "KMZ Studio v146"
+Name "KMZ Studio v148"
 InstallDir "${APPDIR}"
-BrandingText "KMZ Studio v146"
+BrandingText "KMZ Studio v148"
 SetCompressor /SOLID lzma
 SetCompressorDictSize 16
 SetDatablockOptimize on
 ShowInstDetails nevershow
 ShowUninstDetails nevershow
-VIProductVersion "146.0.0.1"
+VIProductVersion "148.0.0.0"
 VIAddVersionKey "ProductName" "KMZ Studio"
-VIAddVersionKey "ProductVersion" "146.0.0.1"
-VIAddVersionKey "FileDescription" "KMZ Studio v146 Setup"
-VIAddVersionKey "FileVersion" "146.0.0.1"
+VIAddVersionKey "ProductVersion" "148.0.0.0"
+VIAddVersionKey "FileDescription" "KMZ Studio v148 Setup"
+VIAddVersionKey "FileVersion" "148.0.0.0"
 VIAddVersionKey "LegalCopyright" "KMZ Studio"
 !define MUI_ICON "..\launcher\Studio.ico"
 !define MUI_UNICON "..\launcher\Studio.ico"
@@ -68,8 +68,8 @@ VIAddVersionKey "LegalCopyright" "KMZ Studio"
 !insertmacro MUI_LANGUAGE "English"
 !insertmacro MUI_LANGUAGE "Polish"
 
-LangString WelcomeTitle ${LANG_POLISH} "Instalacja KMZ Studio v146"
-LangString WelcomeTitle ${LANG_ENGLISH} "Install KMZ Studio v146"
+LangString WelcomeTitle ${LANG_POLISH} "Instalacja KMZ Studio v148"
+LangString WelcomeTitle ${LANG_ENGLISH} "Install KMZ Studio v148"
 LangString Welcome ${LANG_POLISH} "Program zostanie zainstalowany na Twoim koncie Windows w folderze:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nInstalator doda skrót w menu Start i opcję „Otwórz za pomocą” dla plików KMZ. Obecna aplikacja domyślna pozostanie bez zmian.$\r$\n$\r$\nPrzed aktualizacją zapisz mapy i zamknij KMZ Studio."
 LangString Welcome ${LANG_ENGLISH} "KMZ Studio will be installed for your Windows account in:$\r$\n$\r$\n$INSTDIR$\r$\n$\r$\nSetup adds a Start menu shortcut and an Open with option for KMZ files. Your default app will stay unchanged.$\r$\n$\r$\nBefore updating, save your maps and close KMZ Studio."
 LangString ChooseComponents ${LANG_POLISH} "Wybierz, czy chcesz mieć dodatkowy skrót na pulpicie. Kliknij Zainstaluj, aby kontynuować."
@@ -147,7 +147,7 @@ Section "$(Required)" SecMain
   WriteRegStr HKCU "${CAPS}\FileAssociations" ".kmz" "${PROGID}"
   WriteRegStr HKCU "${REGISTERED}" "KMZ Studio" "${CAPS}"
   WriteRegStr HKCU "${ARP}" "DisplayName" "KMZ Studio"
-  WriteRegStr HKCU "${ARP}" "DisplayVersion" "146"
+  WriteRegStr HKCU "${ARP}" "DisplayVersion" "148"
   WriteRegStr HKCU "${ARP}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${ARP}" "DisplayIcon" '$\"$INSTDIR\${APP_EXE}$\",0'
   WriteRegStr HKCU "${ARP}" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
@@ -201,7 +201,7 @@ Section "Uninstall"
   !ifndef QA
     System::Call 'shell32::SHChangeNotify(i 0x08000000, i 0, p 0, p 0)'
   !else
-    DeleteRegKey HKCU "Software\KMZStudio-QA-v146"
+    DeleteRegKey HKCU "Software\KMZStudio-QA-v148"
   !endif
   Delete "$INSTDIR\licenses\Python.txt"
   Delete "$INSTDIR\licenses\Tcl-Tk.txt"

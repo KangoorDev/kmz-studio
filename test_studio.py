@@ -507,7 +507,7 @@ class Studio(unittest.TestCase):
         from types import SimpleNamespace
         import sys
         app=SimpleNamespace(map=None,documents={})
-        exe=str(self.folder/'KMZ Studio v146.exe')
+        exe=str(self.folder/'KMZ Studio v148.exe')
         with patch.object(sys,'frozen',True,create=True),patch.object(sys,'executable',exe),patch('subprocess.Popen') as start:
             App.restart_editor(app)
         self.assertEqual(start.call_args.args[0],[exe])

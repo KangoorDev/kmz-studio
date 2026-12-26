@@ -49,6 +49,13 @@ def segment_intersects_box(a,b,box):
     return True
 
 
+def line_rgb(color):
+    # KML uses AABBGGRR. Tk draws the RGB channels without alpha.
+    if color and len(color)==8 and all(c in '0123456789abcdefABCDEF' for c in color):
+        return '#'+color[6:8]+color[4:6]+color[2:4]
+    return '#0288d1'
+
+
 def line_style(model, mark):
     color, width = model.color(mark), 3.0
     ref, seen = mark.findtext(K+'styleUrl',''), set()
@@ -73,15 +80,7 @@ def line_style(model, mark):
         pass
     if not math.isfinite(width) or width<=0:
         width = 3
-    try:
-        if color and len(color)==8:
-            int(color,16)
-            color = '#'+color[6:8]+color[4:6]+color[2:4]
-        else:
-            color = '#0288d1'
-    except ValueError:
-        color = '#0288d1'
-    return color, min(100,max(.1,width))
+    return line_rgb(color), min(100,max(.1,width))
 
 
 class TileStore:
@@ -106,7 +105,7 @@ class TileStore:
                 return old
         except (OSError,ValueError,TypeError,AttributeError):
             meta,old = {},None
-        headers = {'User-Agent':'KMZ-Studio/146 (native local KMZ desktop editor)'}
+        headers = {'User-Agent':'KMZ-Studio/148 (native local KMZ desktop editor)'}
         if meta.get('etag'):
             headers['If-None-Match'] = meta['etag']
         if meta.get('modified'):
@@ -456,8 +455,7 @@ class MapView(ttk.Frame):
         row=model.rows_by_id.get(index) if model is not None else None
         if row is None or row['kind']!='line':
             self.elevation_panel.hide();return
-        color=row['color'] or 'ffd18802'
-        color='#'+color[6:8]+color[4:6]+color[2:4] if len(color)==8 else '#0288d1'
+        color=line_rgb(row['color'])
         key=(id(model.root),index,part_index)
         if self.elevation_panel.key==key:return
         self.elevation_panel.show(route_parts(model,index,part_index),key,row['name'],color,model=model)

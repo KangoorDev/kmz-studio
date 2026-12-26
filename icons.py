@@ -46,7 +46,7 @@ def point_style(model,mark):
 def read_icon(model,href):
     parsed=urlparse(href)
     if parsed.scheme in ('http','https'):
-        request=urllib.request.Request(href,headers={'User-Agent':'KMZ-Studio/146'})
+        request=urllib.request.Request(href,headers={'User-Agent':'KMZ-Studio/148'})
         with urllib.request.urlopen(request,timeout=6) as response:data=response.read(2*1024*1024+1)
     elif not parsed.scheme:
         path=posixpath.normpath(posixpath.join(posixpath.dirname(model.kml_name),unquote(href).replace('\\','/')))

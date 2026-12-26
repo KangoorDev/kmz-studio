@@ -154,7 +154,7 @@ class TerrainClient:
             except OSError:pass
             TerrainClient.last_request=time.monotonic()
             query=urllib.parse.urlencode({'locations':'|'.join(f'{lat},{lon}' for lon,lat in points),'interpolation':'bilinear'})
-            request=urllib.request.Request(self.endpoint+('&' if '?' in self.endpoint else '?')+query,headers={'User-Agent':'KMZ-Studio/146','Accept':'application/json'})
+            request=urllib.request.Request(self.endpoint+('&' if '?' in self.endpoint else '?')+query,headers={'User-Agent':'KMZ-Studio/148','Accept':'application/json'})
             try:
                 with self.opener(request,timeout=12) as response:raw=response.read(2*1024*1024+1)
                 if len(raw)>2*1024*1024:raise ValueError('Odpowiedź źródła wysokości jest zbyt duża.')
