@@ -19,6 +19,11 @@ Both builds are unsigned. Compare the output of `Get-FileHash .\KMZ-Studio-v148-
 
 ![KMZ Studio showing a sample loop, map layers and a table of route sections](docs/editor.png)
 
+## GPX or KMZ?
+
+- **Export GPX** to turn separate lines into one continuous track for skating, cycling or walking. Preview the direction and order of each section before saving.
+- **Export KMZ** to keep line colors, layers and points in the full map. Reopen it in KMZ Studio or import it into [Google My Maps](https://support.google.com/mymaps/answer/3024836?hl=en). Check the map after import, as some styles may look different.
+
 ## Try a loop in a minute
 
 What if the only way to reach a loop is also the way home? Draw that road once on your map and ride it twice in your GPX track. [Watch the interactive example](https://kangoordev.github.io/kmz-studio/#demo) or try it in the editor.

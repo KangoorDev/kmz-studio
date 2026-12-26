@@ -24,7 +24,7 @@ $out = Join-Path (Split-Path $src) dist
   --name "KMZ Studio v148 Portable" --distpath "$out" `
   --icon "$src/launcher/Studio.ico" --version-file "$src/launcher/version.txt" `
   --add-data "$src/english.json:." --add-data "$src/chrome-extension:chrome-extension" `
-  --add-data "$src/launcher/Studio.ico:launcher" --add-data "$src/licenses:licenses" --add-data "$src/LICENSE:." `
+  --add-data "$src/launcher/Studio.ico:launcher" --add-data "$src/launcher/Studio.png:launcher" --add-data "$src/licenses:licenses" --add-data "$src/LICENSE:." `
   "$src/edytor_kmz.py"
 makensis.exe installer\Setup.nsi
 ```

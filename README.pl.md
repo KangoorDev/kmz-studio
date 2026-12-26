@@ -19,6 +19,11 @@ Pliki EXE nie mają podpisu cyfrowego. Porównaj wynik polecenia `Get-FileHash .
 
 ![Edytor z przykładową pętlą, warstwami i tabelą odcinków](docs/editor.png)
 
+## GPX czy KMZ?
+
+- **Eksportuj GPX** — połącz osobne linie w ciągły ślad na rolki, rower lub spacer. Przed zapisem sprawdź kierunek i kolejność odcinków w symulacji.
+- **Eksportuj KMZ** — zapisz całą mapę z kolorami linii, warstwami i punktami. Plik możesz potem otworzyć w KMZ Studio lub zaimportować do usługi [Moje Mapy Google](https://support.google.com/mymaps/answer/3024836?hl=pl). Po imporcie sprawdź wygląd mapy, bo część stylów może się różnić.
+
 ## Wypróbuj pętlę w minutę
 
 Co się stanie, gdy do pętli dojeżdżasz tą samą drogą, którą wracasz? Na mapie wystarczy jedna linia. W śladzie GPX ten odcinek powinien pojawić się dwa razy. [Zobacz przejazd w przeglądarce](https://kangoordev.github.io/kmz-studio/pl/#demo) lub sprawdź go w programie.

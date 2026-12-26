@@ -22,13 +22,13 @@ nav,.tools,.links{gap:32px;font-size:15px;font-weight:600}
 .tools .lang{border-right:1px solid #fff4;padding-right:18px}
 .hero{background:#fff4dc;position:relative;overflow:hidden;isolation:isolate;border-bottom:1px solid #dbdbca}
 .hero::before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at -20% 140%,#c9cbad55 0 1px,transparent 1.5px 19px);mask-image:linear-gradient(28deg,black,transparent 27%)}
-.scenery{position:absolute;right:0;top:0;bottom:0;width:58%;z-index:-1;background:url(brand/banner.webp) right center/auto 100% no-repeat;mask-image:linear-gradient(90deg,transparent 0%,black 18%)}
-@media(min-width:1200px){.scenery{background-size:195% 100%}}
+.scenery{position:absolute;right:0;top:50%;transform:translateY(-50%);width:58%;height:100%;max-height:43vw;z-index:-1;background:url(brand/banner.webp?city=1) right center/auto 100% no-repeat;mask-image:linear-gradient(90deg,transparent 0%,black 19%)}
 .heroText{padding:clamp(54px,5.25vw,90px) 0;width:48%}
 .eyebrow{gap:10px;font-size:12px;line-height:1.4;letter-spacing:1.7px;font-weight:750;text-transform:uppercase;color:var(--green)}
 .eyebrow i{width:24px;height:3px;background:var(--orange)}
 h1,h2{font-family:Arial,"Segoe UI",sans-serif;font-weight:750;letter-spacing:-.061em}
 h1{font-size:clamp(62px,6.65vw,105px);line-height:.96;margin:24px 0}
+@media(min-width:791px){html[lang=pl] h1{font-size:min(5.85vw,98px)}}
 h1 em{font-family:Georgia,serif;letter-spacing:-.065em;font-weight:600;color:#00705c}
 .hero p,.demo p{max-width:440px;font-size:clamp(17px,1.3vw,20px);color:var(--muted);line-height:1.55}
 .buttons{margin:30px 0 15px;gap:12px;flex-wrap:wrap}
@@ -81,15 +81,22 @@ details[open] summary:after{content:'−'}
 details p{padding-left:0}
 footer{border-top:1px solid var(--rule);background:#f4f6ef}
 footer .bar{padding-block:25px}
-@media(min-width:1800px){.scenery{width:55%;background-size:196% 100%}}
-@media(max-width:1199px){.scenery{background-size:200% 100%;width:55%}.heroText{width:51%}.btn{padding:12px 17px}.features{grid-template-columns:41% 54%;gap:5%}}
-@media(max-width:960px){.wrap{width:91%}.heroText{width:55%}.scenery{width:50%;background-size:200% 100%}.hero p{max-width:92%}.btn{font-size:15px;padding:12px 14px}.features,.demoGrid,.faq{gap:4%}.features{grid-template-columns:46% 50%}.demoGrid,.faq{grid-template-columns:43% 53%}.links,nav{gap:17px}.option button{padding:15px 0}.option p{font-size:15px}}
+@media(min-width:1550px){.scenery{width:min(54%,1120px);background-size:193% 100%;right:max(0px,50% - 1040px)}}
+@media(min-width:2081px){.scenery{mask-image:linear-gradient(90deg,transparent,#000 19%,#000 90%,transparent)}}
+@media(max-width:1199px){.scenery{width:54%}h1{font-size:6.25vw}.hero p{max-width:min(440px,37vw)}.heroText{width:51%}.btn{padding:12px 17px}.features{grid-template-columns:41% 54%;gap:5%}}
+@media(max-width:960px){.wrap{width:91%}.heroText{width:55%}.scenery{width:50%}.hero p{max-width:86%}.btn{font-size:15px;padding:12px 14px}.features,.demoGrid,.faq{gap:4%}.features{grid-template-columns:46% 50%}.demoGrid,.faq{grid-template-columns:43% 53%}.links,nav{gap:17px}.option button{padding:15px 0}.option p{font-size:15px}}
+@media(min-width:791px) and (max-width:1549px){
+ .heroText{padding:3.5vw 0}
+ .scenery{background-size:193% auto;max-height:none;height:auto;aspect-ratio:1.56;mask-image:linear-gradient(90deg,transparent,#000 20%),linear-gradient(transparent,#000 10%,#000 93%,transparent);mask-composite:intersect}
+}
 @media(max-width:790px){
  .wrap{width:min(89%,590px)}.bar{min-height:66px;gap:12px}.brand{font-size:20px;gap:8px}.brand img{width:32px;height:32px}nav{display:none}.tools{gap:12px;font-size:14px}.tools .lang{padding-right:12px}
- .heroText{padding:42px 0 0;width:100%}.hero{padding-bottom:clamp(215px,61vw,360px)}.scenery{top:auto;width:100%;height:clamp(220px,64vw,375px);background-size:200% 100%;mask-image:linear-gradient(transparent,#000 24%)}.hero p{max-width:440px}.hero h1{font-size:clamp(49px,11vw,70px);margin:18px 0}.buttons{margin:23px 0 12px;gap:9px}
+ .heroText{padding:42px 0 0;width:100%}.hero{padding-bottom:calc(65vw + 10px)}.scenery{top:auto;bottom:0;transform:none;width:100%;height:66vw;max-height:none;background-size:200% auto;mask-image:linear-gradient(transparent,#000 24%)}.hero p{max-width:440px}.hero h1{font-size:clamp(41px,12.5vw,70px);margin:18px 0}.buttons{margin:23px 0 12px;gap:9px}
  .features,.demoGrid,.faq{display:grid;grid-template-columns:100%;gap:32px;padding-block:54px}.screens{aspect-ratio:1.17}
  .option button svg{transform:rotate(90deg)}.option p{padding-bottom:18px}.sim{border-radius:12px}.controls{gap:10px;padding:10px 12px}.play{width:35px;height:35px}output{font-size:12px}
  h2{margin:14px 0 24px;font-size:39px}footer .bar{align-items:flex-start;flex-direction:column;gap:20px}.links{font-size:14px;gap:16px}
 }
 @media(max-width:410px){.buttons .btn{font-size:14px;padding:12px;gap:7px}.meta{font-size:12px;gap:8px}.tools svg{display:none}.hero p{font-size:16px}.controls{gap:7px}.eyebrow{font-size:11px}.buttons .btn svg{width:16px}.links{font-size:13px;gap:12px}}
 @media(max-width:355px){.buttons .btn{flex-grow:1}.buttons .btn svg{display:none}}
+
+.option p a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
