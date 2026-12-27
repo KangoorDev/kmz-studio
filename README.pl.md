@@ -1,4 +1,4 @@
-[![KMZ Studio – Your maps. Your routes. Your rules.](docs/brand/banner.webp)](https://kangoordev.github.io/kmz-studio/pl/)
+[![KMZ Studio – Your maps. Your routes. Your rules.](docs/brand/banner.jpeg)](https://kangoordev.github.io/kmz-studio/pl/)
 
 [English](README.md) · **Polski**　|　[Strona programu](https://kangoordev.github.io/kmz-studio/pl/) · [Przejedź przykładową pętlę](https://kangoordev.github.io/kmz-studio/pl/#demo) · [Wydania](https://github.com/KangoorDev/kmz-studio/releases)
 
